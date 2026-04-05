@@ -16,10 +16,9 @@ OUTPUT_FILE = "all_markets.csv"
 GAMMA_EVENTS_URL = "https://gamma-api.polymarket.com/events"
 
 POLYMARKET_TAGS = [
-    "stocks", "earnings", "indices", "commodities", "forex",
-    "fed-rates", "treasuries", "oil", "iran", "china",
-    "trade-war", "inflation", "macro-indicators", "gdp",
-    "global-rates", "taxes", "housing",
+    "commodities", "forex", "fed-rates", "treasuries",
+    "oil", "iran", "china", "trade-war", "inflation",
+    "macro-indicators", "gdp", "global-rates", "taxes", "housing",
 ]
 
 
