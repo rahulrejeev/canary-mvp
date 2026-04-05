@@ -1,0 +1,106 @@
+1. we need to create clusters of macro event types: employment, Recession, inflation,
+
+
+These three: Fed Policy, Tariff/Trade, Geopolitical cant be given a simple up and down as, for different people the policies have 
+different implications. For employment we can be like, yeah overall unemployment is down, recession probability is down, and inflation
+is down. Easier to give direction to. 
+
+
+Directional Buckets (can say "up" or "down")                                                                                                    
+                                                                                                                                                  
+  Employment (4 markets)                                                                                                                          
+                                                                                                                                                  
+  - ADP employment change in May 2026? (Kalshi, proven signal)                                                                                    
+  - ADP employment change in Aug 2026? (Kalshi, proven signal)                                                                                    
+  - ADP employment change in Nov 2026? (Kalshi, proven signal)                                                                                    
+  - Tech layoffs up in February 2026? (Kalshi)                                                                                                    
+                                                                                                                                                  
+  Recession (11 markets)                                                                                                                          
+                                                                                                                                                  
+  - When will the next US recession start? (Kalshi, proven signal)                                                                                
+  - Recession this year? (Kalshi, but this one is a vol-FOLLOWER — include as indicator, not as leading signal)                                   
+  - US recession by end of 2026? (Polymarket)                                                                                                     
+  - Negative GDP growth in 2026? (Polymarket)                                                                                                     
+  - Will the IMF declare a global recession before 2027? (Kalshi)                                                                                 
+  - US defaults before 2027? (Kalshi)                                                                                                             
+  - US defaults on debt by 2027? (Polymarket)                                                                                                     
+  - State of the economy at the end of 2026 (Kalshi)                                                                                              
+  - US GDP growth in Q1 2026? (Polymarket)                                                                                                        
+  - Canada recession before 2027? (Polymarket)                                                                                                    
+  - China overtakes USA's economy by 2030? (Kalshi, proven signal but noisy)                                                                      
+                                                                                                                                                  
+  Inflation (14 markets)                                                                                                                          
+                                                                                                                                                  
+  - CPI in September (Kalshi, proven signal)                                                                                                      
+  - CPI in October (Kalshi, proven signal)                                                                                                        
+  - CPI in April (Kalshi)                                                                                                                         
+  - How high will CPI get this year? (Kalshi)                                                                                                     
+  - Inflation in Mar/May/Jun 2026 (CPI YoY) (Kalshi, 3 contracts)                                                                                 
+  - Core inflation in Apr 2026 (Core CPI YoY) (Kalshi)                                                                                            
+  - How high will inflation get in 2026? (Polymarket)                                                                                             
+  - March Inflation US - Annual / Monthly (Polymarket, 2 contracts)                                                                               
+  - Canada Annual Inflation 2026 (Polymarket)                                                                                                     
+  - U.K. Annual Inflation 2026 (Polymarket)                                                                                                       
+                                                                                                                                                  
+  ---                                                                                                                                             
+  Policy/Stance Buckets (direction depends on the asset)                                                                                          
+                                                                                                                                                  
+  Fed Policy (22 markets)                                                                                                                         
+                                                                                                                                                  
+  - Fed decision in Apr 2027? (Kalshi, strongest signal across all experiments — p=0.0001)                                                        
+  - Fed decision in Jul 2027? (Kalshi, proven signal)                                                                                             
+  - Fed decision in Jun/Sep/Oct/Dec 2027, Jan/Dec 2026, Jun 2026, Mar 2027 (Kalshi, 9 contracts)                                                  
+  - Fed decisions (Apr-Jul) / (Jan-Apr) / (Mar-Jun) (Polymarket, 3 bundled contracts)                                                             
+  - Fed emergency rate cut before 2027? (Polymarket)                                                                                              
+  - Fed rate cut by...? / Fed rate hike by...? (Polymarket)                                                                                       
+  - How many Fed rate cuts in 2026? (Polymarket)                                                                                                  
+  - What will Fed Rate hit before 2027? (Polymarket)                                                                                              
+  - What will the Fed rate be at the end of 2026? (Polymarket)                                                                                    
+  - Will the Fed do a rate cut greater than 25bps this year? (Kalshi)                                                                             
+  - Fed rate cut before 2027? (Kalshi)                                                                                                            
+                                                                                                                                                  
+  Tariff/Trade (24 markets)                                                                                                                       
+                                                                                                                                                  
+  - What will the US tariff rate on Canada be on July 1? (Kalshi, proven signal)                                                                  
+  - What will the US tariff rate on China be on July 1? (Kalshi, proven signal)                                                                   
+  - Which tariffs will the House vote to eliminate before July? (Kalshi, proven signal)                                                           
+  - What will the US tariff rate on the EU/India be on July 1? (Kalshi)                                                                           
+  - US effective tariff rate for Q1 2026? (Kalshi)                                                                                                
+  - Will new tariffs become law? (Kalshi)                                                                                                         
+  - Will Trump order tariffs in Apr/Mar 2026? (Kalshi)                                                                                            
+  - Will a 10% US blanket tariff be in effect on March 31? (Polymarket)                                                                           
+  - Tariff increase on Canada in effect by June 30? (Polymarket)                                                                                  
+  - 100% tariff on Canada in effect by June 30? (Polymarket)                                                                                      
+  - U.S. tariff rate on China on March 31? (Polymarket)                                                                                           
+  - Will Trump create a tariff dividend? (Polymarket)                                                                                             
+  - Will Congress pass any tariffs by March 31? (Polymarket)                                                                                      
+  - When will Trump announce a new trade deal? (Kalshi)                                                                                           
+  - Will Trump make a new free trade agreement with China? (Kalshi)                                                                               
+  - Which sectors will Trump tariff in 2026? (Kalshi)                                                                                             
+  - Will the Court Force Trump to Refund Tariffs? (Polymarket)                                                                                    
+  - Will the Supreme Court hear a case on Trump's tariffs? (Kalshi)                                                                               
+                                                                                                                                                  
+  Geopolitical (55 markets — would trim to ~15-20 for MVP)                                                                                        
+                                                                                                                                                  
+  Iran cluster (strongest):                                                                                                                       
+  - Will Trump impose martial law before his term ends? (Kalshi, proven signal)                                                                   
+  - US-Iran nuclear deal? (Kalshi)                                                                                                                
+  - Will Iran effectively close the Strait of Hormuz? (Kalshi)                                                                                    
+  - Will the Iranian regime fall by X? (Polymarket, multiple timeframes)                                                                          
+  - Iran military action against Israel/Gulf State on...? (Polymarket)                                                                            
+  - Israel ground operation in Iran confirmed by...? (Polymarket)                                                                                 
+                                                                                                                                                  
+  Russia/Ukraine:                                                                                                                                 
+  - Where will Putin and Zelenskyy next meet? (Kalshi — but vol-follower, not leading)                                                            
+  - Russian strike on a NATO member by...? (Polymarket)                                                                                           
+                                                                                                                                                  
+  Other conflicts:                                                                                                                                
+  - Will the US officially declare war on Venezuela? (Polymarket)                                                                                 
+  - Sudan civil war ceasefire by...? (Polymarket)                                                                                                 
+                                                                                                                                                  
+  ---                                                                                                                                             
+  Uncategorized (should probably bucket these)                                                                                                    
+                                                                                                                                                  
+  - Oil prices (7 crude oil contracts) — could fold into Geopolitical or make its own "Commodities" bucket                                        
+  - Financial stability (US bank failure, debt downgrade, major bailout) — could fold into Recession                                              
+  - Trade deficit — fold into Tariff/Trade       

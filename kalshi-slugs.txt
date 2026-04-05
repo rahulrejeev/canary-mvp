@@ -1,0 +1,46 @@
+https://gamma-api.polymarket.com/events?tag_slug=commodities&active=true
+but we pass in different tags: 
+stocks
+earnings
+indices
+commodities
+forex
+fed-rates
+treasuries
+oil
+iran
+china
+trade-war
+inflation
+macro-indicators
+gdp 
+global-rates
+taxes
+housing
+
+
+https://docs.kalshi.com/api-reference/search/get-tags-for-series-categories?playground=open
+^ we get all the tags
+
+below are the tags we want
+"Growth",
+"Inflation",
+"Oil and energy",
+"Jobs & Economy",
+"Fed",
+"Global Central Banks",
+"Housing",
+"GDP",
+"Agriculture",
+"Metals",
+"Oil & Gas",
+"S&P",
+"Nasdaq",
+"Daily",
+"Treasuries",
+"EUR/USD",
+"USD/JPY"
+
+https://docs.kalshi.com/api-reference/market/get-series-list?playground=open
+^ we can use this to retrieve markets by passign in the category and the tags from above
+
