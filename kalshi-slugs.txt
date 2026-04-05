@@ -44,3 +44,12 @@ below are the tags we want
 https://docs.kalshi.com/api-reference/market/get-series-list?playground=open
 ^ we can use this to retrieve markets by passign in the category and the tags from above
 
+
+
+
+categories"
+Directional: Employment, Recession, Inflation, Oil, Financial Stability, GDP, Housing, Commodities                                              
+                                                                                                                                                  
+  Policy/Stance: Fed Policy, Tariff/Trade, Geopolitical                                                                                           
+                                                                                                                                                  
+  Market Price: Forex, Treasuries, Equity Indices     
