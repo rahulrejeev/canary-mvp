@@ -4,10 +4,92 @@ Pull all macro-relevant markets from Polymarket and Kalshi.
 Outputs a single CSV: canary-mvp/all_markets.csv
 """
 import csv
+import json
+import re
 import time
 import httpx
 
 OUTPUT_FILE = "all_markets.csv"
+
+
+def _detect_polymarket_market_type(sub_markets: list[dict]) -> str:
+    """Detect market type from Polymarket sub-markets.
+
+    Returns: 'binary', 'bracket_range', 'bracket_cumulative', 'bracket_point'
+    """
+    if len(sub_markets) <= 2:
+        return "binary"
+
+    # Check if single-number thresholds vs ranges
+    single_count = 0
+    range_count = 0
+    prob_sum = 0.0
+
+    for m in sub_markets:
+        title = m.get("groupItemTitle", m.get("question", "")).strip()
+        cleaned = (title.replace(",", "").replace("$", "").replace("%", "")
+                   .replace("≥", "").replace("≤", "").replace(">", "")
+                   .replace("<", "").strip())
+
+        prices = m.get("outcomePrices", "")
+        if isinstance(prices, str):
+            try:
+                prices = json.loads(prices)
+            except Exception:
+                prices = []
+        if prices:
+            prob_sum += float(prices[0])
+
+        if re.match(r'^[\d.]+$', cleaned):
+            single_count += 1
+        elif re.search(r'[\d.]+-[\d.]', title.replace(",", "")):
+            range_count += 1
+
+    if range_count >= 2:
+        return "bracket_range"
+
+    if single_count >= 3 and single_count >= len(sub_markets) * 0.7:
+        # Cumulative if probs sum >> 1, otherwise point estimates
+        if prob_sum > 1.5:
+            return "bracket_cumulative"
+        else:
+            return "bracket_point"
+
+    if len(sub_markets) >= 3:
+        return "bracket_range"  # default for 3+ outcomes
+
+    return "binary"
+
+
+def _detect_kalshi_market_type(sub_markets: list[dict]) -> str:
+    """Detect market type from Kalshi sub-markets.
+
+    Returns: 'binary', 'bracket_cumulative', 'bracket_point'
+    """
+    if len(sub_markets) <= 2:
+        return "binary"
+
+    above_count = 0
+    exact_count = 0
+    between_count = 0
+
+    for m in sub_markets:
+        sub = m.get("yes_sub_title", "").lower()
+        if sub.startswith("above"):
+            above_count += 1
+        elif sub.startswith("exactly"):
+            exact_count += 1
+        elif sub.startswith("between"):
+            between_count += 1
+
+    if above_count >= 2:
+        return "bracket_cumulative"
+    if exact_count >= 2 or between_count >= 2:
+        return "bracket_point"
+    if len(sub_markets) >= 3:
+        return "bracket_point"  # default for 3+ outcomes
+
+    return "binary"
 
 # ═══════════════════════════════════════════════════════════════════════════
 # POLYMARKET — Gamma API
@@ -69,6 +151,7 @@ def fetch_polymarket_markets() -> list[dict]:
                 # Get sub-markets (outcomes)
                 sub_markets = event.get("markets", [])
                 n_outcomes = len(sub_markets)
+                market_type = _detect_polymarket_market_type(sub_markets)
 
                 # Best price from first sub-market
                 price = ""
@@ -87,6 +170,7 @@ def fetch_polymarket_markets() -> list[dict]:
                     "liquidity": liquidity,
                     "n_outcomes": n_outcomes,
                     "end_date": end_date,
+                    "market_type": market_type,
                 })
 
             if len(events) < limit:
@@ -188,6 +272,7 @@ def fetch_kalshi_markets() -> list[dict]:
 
                 title = event.get("title", "")
                 sub_markets = event.get("markets", [])
+                market_type = _detect_kalshi_market_type(sub_markets)
 
                 all_markets.append({
                     "exchange": "kalshi",
@@ -200,6 +285,7 @@ def fetch_kalshi_markets() -> list[dict]:
                     "liquidity": "",
                     "n_outcomes": len(sub_markets),
                     "end_date": "",
+                    "market_type": market_type,
                 })
 
             time.sleep(0.15)
@@ -225,6 +311,7 @@ def main():
     fieldnames = [
         "exchange", "title", "slug", "tag_source", "all_tags",
         "price", "volume", "liquidity", "n_outcomes", "end_date",
+        "market_type",
     ]
     with open(OUTPUT_FILE, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")

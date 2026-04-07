@@ -104,3 +104,34 @@ Directional Buckets (can say "up" or "down")
   - Oil prices (7 crude oil contracts) — could fold into Geopolitical or make its own "Commodities" bucket                                        
   - Financial stability (US bank failure, debt downgrade, major bailout) — could fold into Recession                                              
   - Trade deficit — fold into Tariff/Trade       
+
+
+
+                                                                                                         
+⏺ Good question. Let me look at what we actually proved and what gaps remain.                                                                     
+                                                                                                                                                  
+  What the research proved that we're using in the MVP:                                                                                           
+  - PM macro contracts Granger-cause vol indices (pm-vol-indices) → justifies the factor dashboard                                                
+  - Fed/employment/recession PMs lead vol at 1-5 day lags → justifies those factor buckets                                                        
+  - CLF has significant tariff beta (pm-beta-model, p=0.04) → justifies the CLF asset page                                                        
+  - HYG's fed_policy factor is significant in >30% of walk-forward windows → justifies the HYG factor mapping                                     
+                                                                                                                                                  
+  What the research proved that we're NOT using yet:                                                                                              
+  - pm-treasury-yields: Fed policy composite → 2Y Treasury yield at p=0.003. This directly supports a VNQ/Treasuries connection but we're not     
+  showing Treasury yield implied rates on the asset page.                                                                                         
+  - pm-cds-spreads: 17 uni-directional PM→credit spread pairs. HYG tracks HY OAS — we should show the implied spread direction alongside HYG.     
+  - pm-asset-forecast: OVXCLS (oil vol) had the best OOS R² (+0.089 at 3d). We're not using oil vol forecasting anywhere.                         
+  - The 20 uni-directional pairs from pm-vol-indices are the most validated signals — we could highlight these specific markets in the dashboard  
+  as "proven leading indicators."                                                                                                                 
+                                                                                                                                                  
+  Tests we should still run:                                                                                                                      
+  1. VNQ beta model — we tested CLF, HYG, XLE, XLF but never ran VNQ through the beta estimator. Should confirm it has significant Housing/Fed    
+  Policy/Treasuries betas before claiming those relationships on the asset page.                                                                  
+  2. Granger test: PM factors → HYG price directly — we proved PM→HY OAS spread, but never tested PM→HYG ETF price. The ETF might behave          
+  differently than the index.                                                                                                                     
+  3. Granger test: PM factors → VNQ price — no research at all connecting PMs to REITs.                                                           
+                                                                                                                                                  
+  Want me to run the VNQ and HYG beta tests to ground those asset pages in real data?                                                             
+                                                                 
+
+                                                                 
